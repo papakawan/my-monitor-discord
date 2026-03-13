@@ -1,0 +1,12 @@
+services:
+  monitor-service:
+    build: .
+    container_name: monitor-all-in-one
+    env_file: .env
+    environment:
+      - TZ=Asia/Bangkok
+      - HPE_3PAR_IP=${HPE_3PAR_IP}
+      - HPE_3PAR_USER=${HPE_3PAR_USER}
+      - HPE_3PAR_PASS=${HPE_3PAR_PASS}
+      - HPE_3PAR_WEBHOOK_URL=${HPE_3PAR_WEBHOOK_URL}
+    restart: always

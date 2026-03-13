@@ -1,0 +1,9 @@
+version: '3.8'
+services:
+  ilo4-monitor:
+    build: .
+    container_name: hp-monitor-service
+    env_file:
+      - .env
+    # ถ้าอยากให้รันเสร็จแล้วหยุดเลยไม่ต้องใส่ restart
+    # ถ้าอยากให้รันวนลูปทุกๆ ชั่วโมง ต้องไปปรับโค้ด python ให้มี while true

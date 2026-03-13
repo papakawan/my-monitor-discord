@@ -1,0 +1,17 @@
+FROM python:3.9-slim
+
+# ติดตั้ง Chromium และ Driver
+RUN apt-get update && apt-get install -y \
+    chromium \
+    chromium-driver \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# ติดตั้ง library
+RUN pip install --no-cache-dir selenium requests
+
+COPY . .
+
+# สั่งรันสคริปต์
+CMD ["python", "hp_monitor.py"]
